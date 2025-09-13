@@ -1,0 +1,320 @@
+<html>
+    <head>
+        <title>Business Card Website</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                font-family: "Roboto", "Arial", sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            
+            header{
+                padding: 10px 15px;
+                background-color: #2c3e50;
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            header img{
+                width: 60px;
+                max-width: 10vw;
+                min-width: 40px;
+                height: auto;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            nav a, .title a {
+                text-decoration: none;
+                color: white;
+                background-color: #e74c3c;
+                font-size: clamp(14px, 2.5vw, 18px);
+                margin: 0px 5px;
+                padding: 10px 15px;
+                text-align: center;
+                border-radius: 15px;
+                white-space: nowrap;
+            }
+
+            .banner {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                background-color: #ecf0f1;
+                padding: 20px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .banner img {
+                width: 250px;
+                max-width: 40vw;
+                min-width: 200px;
+                height: auto;
+                border-radius: 10px;
+                background-color: #bdc3c7;
+                border: 2px dashed #7f8c8d;
+            }
+
+            .title h1 {
+                text-align: center;
+                text-transform: uppercase;
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+                color: #2c3e50;
+            }
+
+            .title p {
+                text-align: center;
+                font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+                color: #7f8c8d;
+            }
+            
+            .about {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 10px 20px;
+                background-color: #3498db;
+            }
+
+            .company {
+                font-size: clamp(16px, 3vw, 20px);
+                text-align: center;
+                color: white;
+                max-width: 800px;
+            }
+
+            .service {
+                background-color: #9b59b6;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 10px 0px;
+            }
+
+            .about h1, .service h1{
+                text-align: center;
+                font-size: clamp(1.5rem, 4vw, 2rem);
+                color: white;
+            }
+
+            .products, .people{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .person {
+                background-color: white;
+                margin: 0px 10px;
+                padding: 15px 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                border-radius: 15px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                flex: 1 1 200px;
+                min-width: 180px;
+                max-width: 280px;
+            }
+
+            .name{
+                font-size: clamp(18px, 3.5vw, 25px);
+                font-weight: bold;
+                text-decoration: underline;
+                color: #2c3e50;
+            }
+
+            .position{
+                font-size: clamp(16px, 3vw, 20px);
+                color: #7f8c8d;
+            }
+
+            .picture{
+                width: 150px;
+                max-width: 20vw;
+                min-width: 100px;
+                height: auto;
+                border-radius: 50%;
+                margin-bottom: 10px;
+            }
+
+            .product{
+                background-color: #f39c12;
+                margin: 0px 10px;
+                padding: 15px 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                border-radius: 25px;
+                flex: 1 1 250px;
+                min-width: 200px;
+                max-width: 350px;
+            }
+
+            .card{
+                font-size: clamp(16px, 3vw, 20px);
+                font-weight: bold;
+                color: white;
+            }
+
+            .card:before{
+                content: "♠️";
+                padding-right: 5px;
+            }
+
+            .description{
+                font-size: clamp(14px, 2.5vw, 18px);
+                color: white;
+            }
+
+            .price {
+                font-size: clamp(14px, 2.5vw, 18px);
+                font-weight: bold;
+                color: #2c3e50;
+                background-color: white;
+                padding: 5px 10px;
+                border-radius: 10px;
+                margin-top: 10px;
+            }
+
+            footer{
+                display: flex;
+                justify-content: center;
+                background-color: #27ae60;
+                padding: 20px;
+                font-size: clamp(12px, 2vw, 16px);
+                color: white;
+            }
+
+            /* Media queries for extra responsiveness */
+            @media (max-width: 768px) {
+                header {
+                    padding: 10px;
+                    flex-direction: column;
+                    gap: 10px;
+                }
+                
+                .banner {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                
+                .people, .products {
+                    flex-direction: column;
+                    align-items: center;
+                }
+                
+                .person, .product {
+                    width: 90%;
+                    max-width: none;
+                }
+                
+                nav {
+                    justify-content: center;
+                }
+            }
+
+            @media (max-width: 480px) {
+                body {
+                    font-size: 14px;
+                }
+                
+                .banner img {
+                    width: 80%;
+                    max-width: 200px;
+                }
+                
+                .picture {
+                    width: 100px;
+                }
+                
+                nav a {
+                    padding: 8px 12px;
+                    margin: 2px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <img src="https://cdn-icons-png.freepik.com/512/18355/18355681.png?uid=R212761297&ga=GA1.1.475692197.1756544561" />
+            <nav>
+                <a href="">Home</a>
+                <a href="">Products</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="banner">
+                <img src="https://via.placeholder.com/250x200/bdc3c7/2c3e50?text=VisionCraft+Logo"/>
+                <div class="title">
+                    <h1>visionCraft</h1>
+                    <p>Creative and unique designs for any occasion</p>
+                </div>
+            </div>
+            <div class="about">
+                <h1>About Our Teams</h1>
+                <p class="company">Meet our team of creators, designers, and world-class problem solvers.</p>
+                <section class="people">
+                    <article class="person">
+                        <img class="picture" src="https://this-person-does-not-exist.com/img/avatar-gen55992826115bc842233548c7926b7598.jpg" />
+                        <p class="name">Lucas</p>
+                        <p class="position">Business Strategist</p>
+                    </article>
+                    <article class="person">
+                        <img class="picture" src="https://this-person-does-not-exist.com/img/avatar-gen7a181cd52a3de5588c6e27169aa30e08.jpg" />
+                        <p class="name">Leon</p>
+                        <p class="position">Marketing Specialist</p>
+                    </article>
+                    <article class="person">
+                        <img class="picture" src="https://this-person-does-not-exist.com/img/avatar-genb003f0647fb86b51ba6bdd23b896a8e8.jpg" />
+                        <p class="name">Adrian</p>
+                        <p class="position">Car Designer</p>
+                    </article>
+                </section>
+            </div>
+            <div class="service">
+                <h1>Our Services</h1>
+                <section class="products">
+                    <article class="product">
+                        <p class="card">American Express Card</p>
+                        <p class="description">Beautiful custom cards for weddings, birthdays, and events.</p>
+                        <p class="price">RM3,000</p>
+                    </article>
+                    <article class="product">
+                        <p class="card">MasterCard Gold</p>
+                        <p class="description">Professional design to make your brand stand out.</p>
+                        <p class="price">RM1,800</p>
+                    </article>
+                    <article class="product">
+                        <p class="card">Visa Platinum Card</p>
+                        <p class="description">Simple, creative designs with premium features.</p>
+                        <p class="price">RM2,500</p>
+                    </article>
+                </section>
+            </div>
+        </main>
+        <footer>
+            <p>VISIONCRAFT 2025</p>
+        </footer>
+    </body>
+</html>
